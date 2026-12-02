@@ -1,0 +1,41 @@
+package travel.management.system;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class Splash extends JFrame implements Runnable {
+
+    Thread thread;
+
+    Splash() {
+        setSize(1000, 550);
+        setLocationRelativeTo(null);
+        setUndecorated(true); // Clean borderless splash screen
+
+        ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("icons/splash.jpg"));
+        Image i2 = i1.getImage().getScaledInstance(1000, 550, Image.SCALE_SMOOTH);
+        ImageIcon i3 = new ImageIcon(i2);
+        JLabel image = new JLabel(i3);
+        add(image);
+
+        setVisible(true);
+
+        thread = new Thread(this);
+        thread.start();
+    }
+
+    public void run() {
+        try {
+            Thread.sleep(2000); // 2 seconds
+            setVisible(false);
+            dispose();
+            new Login();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+        new Splash();
+    }
+}
